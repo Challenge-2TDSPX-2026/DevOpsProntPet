@@ -1,0 +1,33 @@
+services:
+  h2-banco:
+    image: oscarfonts/h2
+    container_name: h2-banco
+    ports:
+      - "1521:1521"
+      - "8082:81"
+    volumes:
+      - h2-dados:/opt/h2-data
+    environment:
+      H2_OPTIONS: "-ifNotExists"
+    networks:
+      - clyvovet-network
+    restart: unless-stopped
+
+  api:
+    build: .
+    container_name: clyvovet-api
+    ports:
+      - "8080:8080"
+    depends_on:
+      - h2-banco
+    networks:
+      - clyvovet-network
+    restart: unless-stopped
+
+volumes:
+  h2-dados:
+    name: h2-dados
+
+networks:
+  clyvovet-network:
+    driver: bridge
