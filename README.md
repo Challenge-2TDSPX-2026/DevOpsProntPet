@@ -233,7 +233,7 @@ az vm show --resource-group $RESOURCE_GROUP --name $VM_NAME --show-details --que
 
 ## Vídeo de Demonstração
 
-
+https://www.youtube.com/watch?v=jaV12kOKZu8
 
 ---
 
